@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💌 رسالة خاصة</title>
+<title>💌 Valentine's Day Message</title> 
 
 <style>
 * { box-sizing: border-box; }
@@ -13,23 +13,24 @@ body {
     font-family: 'Cairo', Arial, sans-serif;
     background: radial-gradient(circle at top, #300000, #000);
     color: #f5eaea;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    min-height: 100vh;       
+    overflow-y: auto;       
+    display: block;          
+    padding: 20px 0;
 }
 
-/* ===== شاشات عامة ===== */
+/* ===== الشاشات ===== */
 .screen {
     display: none;
-    text-align: center;
     width: 100%;
+    max-width: 600px;
     padding: 20px;
+    margin: 0 auto;        /* يوسّط الشاشة أفقياً */
+    text-align: center;
 }
 
 .screen.active {
-    display: flex;
+    display: flex;          /* يسمح بمركزية المحتوى */
     flex-direction: column;
     align-items: center;
 }
@@ -110,11 +111,12 @@ h2 {
     border: 1px solid #8b0000;
     border-radius: 26px;
     padding: 30px;
-    max-width: 600px;
     line-height: 2;
     font-size: 18px;
     text-align: right;
     box-shadow: 0 0 60px rgba(139,0,0,0.8);
+    word-break: break-word;
+    width: 100%;
 }
 
 .signature {
@@ -152,10 +154,10 @@ h2 {
     <div class="envelope">
         <div class="flap"></div>
     </div>
-    <h2>رسالة الك بيبيتي</h2>
+    <h2>كتبي معلومات صح لتطلعلك الرسالة</h2>
     <input id="pass" placeholder="كلمة بحبا منك">
     <input id="date" placeholder="تاريخنا">
-    <button onclick="checkLock()">تابع 🖤</button>
+    <button onclick="checkLock()">كملي🖤</button>
 </div>
 
 <!-- متاهة 1 -->
@@ -168,7 +170,7 @@ h2 {
 <!-- متاهة 2 -->
 <div class="screen" id="maze2">
     <h2>ايواااا شطورة بيبي😂😂😂😂</h2>
-    <button onclick="goMaze3()">كمّلي</button>
+    <button onclick="goMaze3()">كملي</button>
 </div>
 
 <!-- متاهة 3 -->
@@ -191,14 +193,14 @@ h2 {
 <div class="flower" style="left:70%; animation-duration:11s;">🌹</div>
 
 <audio id="music" loop>
-<source src="https://cdn.pixabay.com/audio/2022/10/03/audio_9a6cbe7c39.mp3">
+<source src="https://cdn.pixabay.com/audio/2022/10/03/audio_9a6cbe7c39.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 const correctPass = "بيبي";
 const correctDate = "1/1/2026";
 
-const message = `حبيبتي اليوم عيد الحب و انا بعيد عنك و قلبي كلو شوق و زعل لاني بعيد عنك كل سنة وانتي فرحتي وكلشي بحياتي ياروحي عيد الحب مو بس يوم واحد هو كل يوم بحس بحبي الك وكل دقيقة بتمر علي بدونك بحس قلبي ناقصو شي بربي وكل لحظة بدونك صعبة علي وكلشي حولي فاضي وما بيسوى شي بدونك كلشي بتذكر في الايام اللي قضيناها سوا بحسا احلى من اي عيد او مناسبة مرقت بحياتي يعمري وكل ضحكة وكل كلمة وكل لحظة كانت بينا بتخليني اتمنى الايام الجاي تجمعنا بسرعة ونكمل حياتنا سوا ونضحك ونحب بعض ونعيش كل لحظة مع بعض عيد الحب بالنسبة الي هو يوم اعبرلك في عن حبي الكبير اللي ما يوصفو كلام ولا اي شي وكل يوم حبي الك عم يزيد اكتر واكتر وكل ثانية بدونك بحس فيها نقص والله يا حلا كلشي بحياتي مربوط فيكي وكل فرحتي وكل آمالي وكل ضحكاتي وكل أحلامي و كل امنياتي وكل خطط حياتي معك وهي السنة ياروحي انا بعيد الحب بعيد عنك بس قلبي معك وحبي الك ما رح يخف ولا رح يتغير مهما صار وكل يوم بعيد عنك بحس شقد اشتياقي الك كبير و صعب بنفس الوقت صعب لانو انتي بعيدة عني لما لاقيتك و اخترتك و طلعت البنت المناسبة الي طلعتي بغير بلد بس بإذن الله يا حلا رح يجي اليوم وتشوفيني قدامك سدقيني حبيبتي ما في اي كلمة ممكن توصف حبي و اشتياقي الك حلوشتي بيبي وكل ذكرى بينا بتخليني اضحك واحبك اكتر وكل لحظة بعيد الحب الجاي رح نعيشا سوا ونحتفل ونضحك ونحب بعض ونكون مع بعض وكل لحظة بلاكي بحسا ناقصة وكل عيد حب بدونك مو كامل وكلشي بالدنيا ما بيسوى شي بدونك وانا عم استنى اليوم اللي رح نجتمع في سوا ونحتفل بكل لحظة حب وكل كلمة حب وكل ابتسامة وكل لمسة وكل دقيقة و كل ثانية رح نعيشا سوا وكل عيد حب من هون ورايح رح يكون معك وقلبي كلو ملك الك وما في حدا بالدنيا رح ياخد مكانك ياعمريي انتي حبيبتي حلوشة بمووت فيكي`;
+const message = `حبيبتي اليوم عيد الحب و انا بعيد عنك و قلبي كلو شوق وزعل لاني بعيد عنك كل سنة وانتي فرحتي وكلشي بحياتي ياروحي عيد الحب مو بس يوم واحد هو كل يوم بحس بحبي الك وكل دقيقة بتمر علي بدونك بحس قلبي ناقصو شي وكل لحظة بدونك صعبة علي وكلشي حولي فاضي وما بيسوى شي بدونك وكلشي بتذكر في الايام اللي قضيناها سوا بحس احلى من اي عيد او مناسبة مرقت بحياتي يعمري وكل ضحكة وكل كلمة وكل لحظة كانت بينا بتخليني اتمنى الايام الجاي تجمعنا بسرعة ونكمل حياتنا سوا ونضحك ونحب بعض ونعيش كل لحظة مع بعض عيد الحب بالنسبة الي هو يوم اعبرلك عن حبي الكبير اللي ما يوصفو كلام وكل يوم حبي الك يزيد اكتر وكل ثانية بدونك بحس فيها نقص والله يا حلا كلشي بحياتي مربوط فيكي وكل فرحتي وكل آمالي وكل ضحكاتي وكل أحلامي وكل امنياتي وكل خطط حياتي معك وهي السنة ياروحي انا بعيد عنك بس قلبي معك وحبي الك ما رح يخف ولا رح يتغير مهما صار وكل يوم بعيد عنك بحس شقد اشتياقي الك كبير وصعب بنفس الوقت لما لاقيتك واخترتك وطلعت البنت المناسبة الي طلعتي بغير بلد بس بإذن الله يا حلا رح يجي اليوم وتشوفيني قدامك سدقيني حبيبتي ما في اي كلمة ممكن توصف حبي واشتياقي الك حلوشتي بيبي وكل ذكرى بينا بتخليني اضحك واحبك اكتر وكل لحظة بعيد الحب الجاي رح نعيشا سوا ونحتفل ونضحك ونحب بعض وكل لحظة بلاكي بحسها ناقصة وكل عيد حب بدونك مو كامل وكلشي بالدنيا ما بيسوى شي بدونك وانا عم استنى اليوم اللي رح نجتمع فيه سوا ونحتفل بكل لحظة حب وكل كلمة حب وكل ابتسامة وكل لمسة وكل دقيقة وكل ثانية رح نعيشا سوا وكل عيد حب من هون ورايح رح يكون معك وقلبي كلو ملك الك وما في حدا بالدنيا رح ياخد مكانك ياعمري انتي حبيبتي حلوشة بمووت فيكي`;
 
 function show(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -207,7 +209,9 @@ function show(id) {
 
 function checkLock() {
     if (navigator.vibrate) navigator.vibrate(120);
-    if (pass.value !== correctPass || date.value !== correctDate) {
+    const passVal = document.getElementById('pass').value;
+    const dateVal = document.getElementById('date').value;
+    if (passVal !== correctPass || dateVal !== correctDate) {
         alert("له له له معقول ما عرفتي💔");
         return;
     }
@@ -240,6 +244,8 @@ function typeText() {
         t.textContent += message.charAt(i);
         i++;
         if (i >= message.length) clearInterval(interval);
+        // Scroll تلقائي أثناء الكتابة
+        t.scrollIntoView({behavior: "smooth", block: "end"});
     }, 45);
 }
 </script>
