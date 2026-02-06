@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 رسالة خاصة</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Cairo', Arial, sans-serif;
+    background: radial-gradient(circle at top, #300000, #000);
+    color: #f5eaea;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== شاشات عامة ===== */
+.screen {
+    display: none;
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== الظرف ===== */
+.envelope {
+    width: 300px;
+    height: 190px;
+    background: linear-gradient(145deg, #0a0000, #1c0000);
+    border-radius: 18px;
+    border: 2px solid #8b0000;
+    margin-bottom: 25px;
+    position: relative;
+    perspective: 1000px;
+    box-shadow: 0 0 40px rgba(139,0,0,0.7);
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #8b0000, #4a0000);
+    clip-path: polygon(0 0, 50% 65%, 100% 0);
+    transform-origin: top;
+    transition: transform 1.4s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* ===== إدخالات ===== */
+input {
+    width: 90%;
+    max-width: 260px;
+    padding: 13px;
+    margin: 7px 0;
+    border-radius: 16px;
+    border: 2px solid #8b0000;
+    background: #0c0c0c;
+    color: #fff;
+    text-align: center;
+    font-size: 16px;
+    box-shadow: 0 0 8px rgba(139,0,0,0.6),
+                inset 0 0 6px rgba(139,0,0,0.4);
+    transition: 0.3s;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 20px rgba(139,0,0,1),
+                0 0 35px rgba(139,0,0,0.6);
+}
+
+button {
+    margin-top: 18px;
+    padding: 14px 36px;
+    font-size: 17px;
+    border-radius: 22px;
+    border: none;
+    background: linear-gradient(135deg, #5a0000, #8b0000);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(139,0,0,0.9);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+h2 {
+    color: #8b0000;
+    margin-bottom: 20px;
+}
+
+/* ===== الرسالة ===== */
+.card {
+    background: rgba(0,0,0,0.75);
+    border: 1px solid #8b0000;
+    border-radius: 26px;
+    padding: 30px;
+    max-width: 600px;
+    line-height: 2;
+    font-size: 18px;
+    text-align: right;
+    box-shadow: 0 0 60px rgba(139,0,0,0.8);
+}
+
+.signature {
+    margin-top: 25px;
+    font-size: 21px;
+    color: #8b0000;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 2s;
+}
+
+/* ===== ورود ===== */
+.flower {
+    position: absolute;
+    top: -60px;
+    font-size: 26px;
+    animation: fall linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes fall {
+    to { transform: translateY(120vh) rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة القفل -->
+<div class="screen active" id="lock">
+    <div class="envelope">
+        <div class="flap"></div>
+    </div>
+    <h2>رسالة سرية…</h2>
+    <input id="pass" placeholder="كلمة بحبا منك">
+    <input id="date" placeholder="تاريخنا">
+    <button onclick="checkLock()">تابع 🖤</button>
+</div>
+
+<!-- متاهة 1 -->
+<div class="screen" id="maze1">
+    <h2>بتحبيني</h2>
+    <button onclick="wrong()">اي</button>
+    <button onclick="goMaze2()">بعشقكككك</button>
+</div>
+
+<!-- متاهة 2 -->
+<div class="screen" id="maze2">
+    <h2>ايواااا شطورة بيبي😂😂😂😂</h2>
+    <button onclick="goMaze3()">كمّلي</button>
+</div>
+
+<!-- متاهة 3 -->
+<div class="screen" id="maze3">
+    <h2>قربتي توصلي طولي بالك</h2>
+</div>
+
+<!-- الرسالة -->
+<div class="screen" id="message">
+    <div class="envelope open">
+        <div class="flap"></div>
+    </div>
+    <div class="card" id="text"></div>
+    <div class="signature">حبيبك محمد ❤️</div>
+</div>
+
+<!-- ورود -->
+<div class="flower" style="left:10%; animation-duration:12s;">🌹</div>
+<div class="flower" style="left:40%; animation-duration:9s;">🌹</div>
+<div class="flower" style="left:70%; animation-duration:11s;">🌹</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/10/03/audio_9a6cbe7c39.mp3">
+</audio>
+
+<script>
+const correctPass = "بيبي";
+const correctDate = "1/1/2026";
+
+const message = `حبيبتي اليوم عيد الحب و انا بعيد عنك و قلبي كلو شوق و زعل لاني بعيد عنك كل سنة وانتي فرحتي وكلشي بحياتي ياروحي عيد الحب مو بس يوم واحد هو كل يوم بحس بحبي الك وكل دقيقة بتمر علي بدونك بحس قلبي ناقصو شي بربي وكل لحظة بدونك صعبة علي وكلشي حولي فاضي وما بيسوى شي بدونك كلشي بتذكر في الايام اللي قضيناها سوا بحسا احلى من اي عيد او مناسبة مرقت بحياتي يعمري وكل ضحكة وكل كلمة وكل لحظة كانت بينا بتخليني اتمنى الايام الجاي تجمعنا بسرعة ونكمل حياتنا سوا ونضحك ونحب بعض ونعيش كل لحظة مع بعض عيد الحب بالنسبة الي هو يوم اعبرلك في عن حبي الكبير اللي ما يوصفو كلام ولا اي شي وكل يوم حبي الك عم يزيد اكتر واكتر وكل ثانية بدونك بحس فيها نقص والله يا حلا كلشي بحياتي مربوط فيكي وكل فرحتي وكل آمالي وكل ضحكاتي وكل أحلامي و كل امنياتي وكل خطط حياتي معك وهي السنة ياروحي انا بعيد الحب بعيد عنك بس قلبي معك وحبي الك ما رح يخف ولا رح يتغير مهما صار وكل يوم بعيد عنك بحس شقد اشتياقي الك كبير و صعب بنفس الوقت صعب لانو انتي بعيدة عني لما لاقيتك و اخترتك و طلعت البنت المناسبة الي طلعتي بغير بلد بس بإذن الله يا حلا رح يجي اليوم وتشوفيني قدامك سدقيني حبيبتي ما في اي كلمة ممكن توصف حبي و اشتياقي الك حلوشتي بيبي وكل ذكرى بينا بتخليني اضحك واحبك اكتر وكل لحظة بعيد الحب الجاي رح نعيشا سوا ونحتفل ونضحك ونحب بعض ونكون مع بعض وكل لحظة بلاكي بحسا ناقصة وكل عيد حب بدونك مو كامل وكلشي بالدنيا ما بيسوى شي بدونك وانا عم استنى اليوم اللي رح نجتمع في سوا ونحتفل بكل لحظة حب وكل كلمة حب وكل ابتسامة وكل لمسة وكل دقيقة و كل ثانية رح نعيشا سوا وكل عيد حب من هون ورايح رح يكون معك وقلبي كلو ملك الك وما في حدا بالدنيا رح ياخد مكانك ياعمريي انتي حبيبتي حلوشة بمووت فيكي`;
+
+function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function checkLock() {
+    if (navigator.vibrate) navigator.vibrate(120);
+    if (pass.value !== correctPass || date.value !== correctDate) {
+        alert("له له له معقول ما عرفتي💔");
+        return;
+    }
+    show('maze1');
+}
+
+function wrong() {
+    alert("يا باردة قولي بعشقك😂😂😂");
+}
+
+function goMaze2() {
+    show('maze2');
+}
+
+function goMaze3() {
+    show('maze3');
+    setTimeout(openMessage, 1500);
+}
+
+function openMessage() {
+    show('message');
+    document.getElementById('music').play();
+    typeText();
+}
+
+function typeText() {
+    let i = 0;
+    const t = document.getElementById('text');
+    const interval = setInterval(() => {
+        t.textContent += message.charAt(i);
+        i++;
+        if (i >= message.length) clearInterval(interval);
+    }, 45);
+}
+</script>
+
+</body>
+</html>
